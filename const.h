@@ -17,8 +17,8 @@
  *TURN_ON_OFF_CURRENT_IO  D7-|       |-A2   
  *             CHARGE_IO  D8-|       |-A1   
  *                FAN_IO  D9-|       |-A0   
- *        VALVE_HYDRO_IO D10-|       |-Ref
- *        VALVE_WATER_IO D11-|       |-3.3V   
+ *            VALVE_WATER_IO-|       |-Ref
+ *     VALVE_HYDRO_IO D10D11-|       |-3.3V   
  *                       D12-|       |-D13
  *                            --USB--        
  */
