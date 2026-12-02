@@ -98,6 +98,7 @@ if (!init_current_sensor()) {
 
 void loop() {
   if (AUTO_START || PRESS_BUTTON_IGNITION()) {
+    flag_first_press = true;
     run_session();
   }
 }

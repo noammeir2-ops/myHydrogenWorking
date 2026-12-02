@@ -41,7 +41,7 @@
 #define VALVE_WATER_IO           10 // the VALVE is switched by a transistor
 
 // Set to true to restart a session automatically in a loop, false = one session per button press
-const bool AUTO_START = true;
+const bool AUTO_START = false;
 
 // global vars
 uint32_t time_start = 0;
@@ -83,7 +83,7 @@ bool first_time_temp = true;
 bool check_ignit = LOW;
 bool buttonPressed;
 bool flag_new_session = true;
-bool flag_first_press = true;
+bool flag_first_press = false;
 const int16_t BOUNCE_TIME = 100;//ms 
 
 ///////////VALVE HYDRO ////////////
