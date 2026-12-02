@@ -187,16 +187,16 @@ void OPEN_VALVE(){
 void SPARK_ON(){
   for(int i = 0; i < NUM_OF_SPARK; i++){
     digitalWrite(CHARGE_IO,HIGH);
-    Serial.println("charging started");
+    //Serial.println("charging started");
     delay(CHARGING_TIME);
     digitalWrite(CHARGE_IO,LOW);
-    Serial.println("charging stopped");
+    //Serial.println("charging stopped");
 
     digitalWrite(SPARK_IO, HIGH);
-    Serial.println("spark high");
+    //Serial.println("spark high");
     delay(SPARK_TIME);
     digitalWrite(SPARK_IO, LOW);
-    Serial.println("spark low");
+    //Serial.println("spark low");
     delay(SPARK_SPACE_TIME);
     wdt_reset();
   }

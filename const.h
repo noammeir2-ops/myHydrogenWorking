@@ -75,7 +75,7 @@ int16_t counter_fill_water;//
 const int16_t ERROR_WATER_DELAY = 500;
 
 //////////// FLAME TEMPERATURE (MLX90614) ///////////
-float baseTemp = NAN;                 // FIX (was missing): temperature measured right BEFORE the spark
+float baseTemp = NAN;                // FIX (was missing): temperature measured right BEFORE the spark
 const float FLAME_DELTA_TEMP = 2;  // FIX (was missing): flame detected if temp rose by at least this much (C) above baseTemp
 bool first_time_temp = true;
 
@@ -83,7 +83,7 @@ bool first_time_temp = true;
 bool check_ignit = LOW;
 bool buttonPressed;
 bool flag_new_session = true;
-bool flag_first_press = false;
+bool flag_first_press = true;
 const int16_t BOUNCE_TIME = 100;//ms 
 
 ///////////VALVE HYDRO ////////////

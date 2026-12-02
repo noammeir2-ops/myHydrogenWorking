@@ -25,7 +25,22 @@ void run_session() {
 
   Serial.println("waiting for hydrogen...");
   wait_ms(HYGROGEN_TIME);
-
+  current_flag = current_valid();//check and print current
+    if(current_flag != 2 && flag_first_press == true){
+      
+      if(current_flag == 0){
+        end_session("reset session because No communication with the current sensor");
+        while(1){
+          wdt_reset();
+          //BLINK_LED_STATE(ERROR_CURRENT_DELAY);
+        }
+      }
+      if(current_flag == 1){
+        end_session("reset session because no current");
+      }
+        
+    }
+  
   // Reference temperature BEFORE the spark
   baseTemp = readTemperature();
   if (isnan(baseTemp)) {
@@ -63,6 +78,7 @@ void run_session() {
 void setup() {
   Serial.begin(BAUDRATE);
   delay(1000);
+   
 
   init_pins();          // all outputs LOW, button as INPUT_PULLUP
   reset_session();      // safe state (after Serial.begin so its prints are visible)
@@ -71,10 +87,13 @@ void setup() {
     Serial.println("reset the arduino");
     while (1);
   }
-
+if (!init_current_sensor()) {
+    Serial.println("reset the arduino");
+    while (1);
+  }
   Serial.println("initialize");
   if (!AUTO_START) Serial.println("press the ignition button to start");
-  //wdt_enable(WDTO_8S);
+  wdt_enable(WDTO_4S);  
 }
 
 void loop() {
