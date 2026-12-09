@@ -41,7 +41,7 @@
 #define VALVE_WATER_IO           10 // the VALVE is switched by a transistor
 
 // Set to true to restart a session automatically in a loop, false = one session per button press
-const bool AUTO_START = false;
+const bool AUTO_START = true;
 
 // global vars
 uint32_t time_start = 0;
@@ -67,10 +67,9 @@ const int16_t DELAY_FAN_OFF = 2000;
 bool flag_ready_fan = false;
 
 //////////// WATER VALVE and SENSOR///////////
-const uint16_t NO_DETECTION = 900;//in bit resolution
 const uint16_t DELAY_FILL_WATER = 500;//in ms
 const uint16_t DELAY_AFTER_FILL_WATER = 1000;//in ms
-const uint8_t MAX_NUMBER_FILL_WATER = 10;//
+const uint8_t MAX_NUMBER_FILL_WATER = 20;//
 int16_t counter_fill_water;//
 const int16_t ERROR_WATER_DELAY = 500;
 

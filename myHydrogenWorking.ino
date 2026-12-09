@@ -1,6 +1,9 @@
 #include "const.h"
 #include "basic_routine.h"
 
+// Checks the water level and refills until the sensor detects water.
+// If it still isn't full after MAX_NUMBER_FILL_WATER attempts, stops everything.
+
 // Ends a session safely (valve closed, power off), runs the fan, then returns
 void end_session(const char* reason) {
   Serial.println(reason);
@@ -12,7 +15,9 @@ void end_session(const char* reason) {
     wdt_reset();
   }
   DEACTIVE_FAN();
+  refill_water();
   Serial.println("session is over");
+  Serial.println("press the ignition button to start");
 }
 
 void run_session() {
@@ -37,6 +42,7 @@ void run_session() {
       }
       if(current_flag == 1){
         end_session("reset session because no current");
+        return;
       }
         
     }
@@ -78,8 +84,7 @@ void run_session() {
 void setup() {
   Serial.begin(BAUDRATE);
   delay(1000);
-   
-
+  
   init_pins();          // all outputs LOW, button as INPUT_PULLUP
   reset_session();      // safe state (after Serial.begin so its prints are visible)
 
@@ -93,6 +98,7 @@ if (!init_current_sensor()) {
   }
   Serial.println("initialize");
   if (!AUTO_START) Serial.println("press the ignition button to start");
+  refill_water();
   wdt_enable(WDTO_4S);  
 }
 
@@ -100,5 +106,6 @@ void loop() {
   if (AUTO_START || PRESS_BUTTON_IGNITION()) {
     flag_first_press = true;
     run_session();
+    refill_water();
   }
 }

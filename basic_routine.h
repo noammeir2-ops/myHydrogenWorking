@@ -15,6 +15,7 @@ void init_pins(){
     pinMode(outs[i], OUTPUT);
   }
   pinMode(IGNITION_BUTTON_IO, INPUT_PULLUP);   // button to GND (pressed = LOW)
+  pinMode(SENSOR_WATER_IO, INPUT_PULLUP);
 }
 
 // Non-blocking-ish wait that keeps the watchdog fed
@@ -71,10 +72,7 @@ int current_valid(){
 }
 
 bool check_water_level(){
-  if (analogRead(SENSOR_WATER_IO) >= NO_DETECTION){
-    return false;
-  }
-  return true;
+  return digitalRead(SENSOR_WATER_IO) == LOW;
 }
 
 bool init_temp_sensor() {
@@ -239,4 +237,28 @@ void reset_session() {
   time_start = millis();
 }
 
+// Refills until the sensor reports water on several readings in a row.
+// If MAX_NUMBER_FILL_WATER fills don't reach the sensor, stops everything.
+void refill_water() {
+  uint8_t ok_count = 0;
+  counter_fill_water = 0;
+
+  while (ok_count < 6) {
+    wdt_reset();
+    if (check_water_level()) {
+      ok_count++;
+      delay(200);
+    } else {
+      ok_count = 0;
+      if (counter_fill_water >= MAX_NUMBER_FILL_WATER) {
+        Serial.println("ERROR: water level not reached - check water supply / sensor");
+        while (1) { wdt_reset(); }
+      }
+      Serial.println("water level low - filling");
+      FILL_WATER();
+      counter_fill_water++;
+    }
+  }
+  Serial.println("water level OK");
+}
 #endif
